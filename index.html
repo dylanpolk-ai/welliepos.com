@@ -30,23 +30,19 @@
   </nav>
 
   <header class="hero" id="top">
-    <div>
-      <span class="pill"><i></i>In development · Las Vegas</span>
-      <h1>The fast, simple POS for bars and restaurants.</h1>
-      <p class="lead">Every drink and dish is three taps away or fewer. Wellie runs on iPad and iPhone, so new staff can ring on their first shift.</p>
-      <div class="ctas">
-        <a class="btn btn-primary" href="mailto:hello@welliepos.com?subject=Wellie%20demo">Request a demo</a>
-        <a class="btn btn-ghost" href="#look">See the app</a>
-      </div>
-    </div>
     <div class="hero-art"><img class="icon" src="/assets/wellie-icon-512.png" width="512" height="512" alt="Wellie app icon: a lowercase w with a cherry"></div>
+    <h1>The fast, simple POS for bars and restaurants.</h1>
+    <p class="lead">Every drink and dish is three taps away or fewer. Wellie runs on iPad and iPhone, so new staff can ring on their first shift.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="mailto:hello@welliepos.com?subject=Wellie%20demo">Request a demo</a>
+      <a class="btn btn-ghost" href="#look">See the app</a>
+    </div>
   </header>
   </div>
 </div>
 
 <section id="why">
   <div class="wrap">
-    <p class="eyebrow">Why Wellie</p>
     <h2>Made for a bar three deep on a Saturday.</h2>
     <div class="grid4">
       <div class="card">
@@ -75,21 +71,23 @@
 
 <section id="look">
   <div class="wrap">
-    <p class="eyebrow">A first look</p>
     <h2>Dark, quiet and quick to read in a dim room.</h2>
-    <div class="shots">
-      <figure><img src="/assets/design-ipad-check.png" width="734" height="1567" alt="Wellie iPad check panel with items, total, Send and Pay buttons" loading="lazy"><figcaption><b>iPad check</b> · design preview</figcaption></figure>
-      <figure><img src="/assets/design-iphone-order.png" width="825" height="1742" alt="Wellie iPhone ordering screen with vodka pours and Send and Pay buttons" loading="lazy"><figcaption><b>iPhone ordering</b> · design preview</figcaption></figure>
-      <figure class="wide"><img src="/assets/back-office-floor.png" width="1182" height="664" alt="Wellie back office Floor page for a demo hotel venue" loading="lazy"><figcaption><b>Back office</b> · running with a demo venue</figcaption></figure>
     </div>
-    <p class="note">Early previews. Wellie is still being built, so screens will change.</p>
+  <div class="shots" role="region" aria-label="Wellie screens. Scroll or drag sideways." tabindex="0">
+    <figure><img src="/assets/ipad-order.png" width="1600" height="1123" alt="Wellie iPad order screen in bar mode: category list, drink tiles, mixers and the check with Send and Pay buttons" loading="lazy" draggable="false"></figure>
+    <figure><img src="/assets/design-iphone-order.png" width="825" height="1742" alt="Wellie iPhone ordering screen with vodka pours and Send and Pay buttons" loading="lazy" draggable="false"></figure>
+    <figure><img src="/assets/duo-folded.png" width="720" height="1023" alt="Wellie on a folded iPhone Duo: vodka pours with the check above and Send and Pay below" loading="lazy" draggable="false"></figure>
+    <figure><img src="/assets/design-ipad-check.png" width="734" height="1567" alt="Wellie iPad check panel with items, total, Send and Pay buttons" loading="lazy" draggable="false"></figure>
+    <figure><img src="/assets/back-office-floor.png" width="1182" height="664" alt="Wellie back office Floor page for a demo hotel venue" loading="lazy" draggable="false"></figure>
+  </div>
+  <div class="wrap">
+    <p class="note">Design previews, with a demo venue in the back office. Wellie is still being built, so screens will change.</p>
   </div>
 </section>
 
 <section id="story">
   <div class="wrap story">
     <div>
-      <p class="eyebrow">What we believe</p>
       <h2>A POS should get out of the way.</h2>
       <p>Wellie is made in Las Vegas for busy bars and restaurants. It's the POS bartenders and servers should have had all along.</p>
     </div>
@@ -104,9 +102,8 @@
 <section id="demo">
   <div class="wrap">
     <div class="demo">
-      <p class="eyebrow">Coming soon</p>
       <h2>Want an early look?</h2>
-      <p>If you run a bar or restaurant and want to see Wellie before launch, send us a note.</p>
+      <p>Wellie is in development in Las Vegas. If you run a bar or restaurant and want to see it before launch, send us a note.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="mailto:hello@welliepos.com?subject=Wellie%20demo">Request a demo</a>
       </div>
@@ -233,6 +230,23 @@
   if(mq.addEventListener)mq.addEventListener('change',onScroll);
   update();
   requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('dim-ready')})});
+})();
+(function(){
+  var row=document.querySelector('.shots');
+  if(!row||!window.PointerEvent)return;
+  var down=false,moved=false,x0=0,s0=0;
+  row.addEventListener('pointerdown',function(e){
+    if(e.pointerType!=='mouse'||e.button!==0)return;
+    down=true;moved=false;x0=e.clientX;s0=row.scrollLeft;
+  });
+  addEventListener('pointermove',function(e){
+    if(!down)return;
+    var dx=e.clientX-x0;
+    if(!moved&&Math.abs(dx)>4){moved=true;row.classList.add('dragging')}
+    if(moved)row.scrollLeft=s0-dx;
+  });
+  function end(){if(!down)return;down=false;row.classList.remove('dragging')}
+  addEventListener('pointerup',end);addEventListener('pointercancel',end);
 })();
 </script>
 </body>
